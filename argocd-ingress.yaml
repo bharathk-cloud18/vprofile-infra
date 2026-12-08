@@ -1,3 +1,5 @@
+
+
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -14,6 +16,16 @@ spec:
   rules:
   - host: argocd.ec2-15-228-200-132.sa-east-1.compute.amazonaws.com
     http: 
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/subnets: subnet-0e410a59acbb76b85,subnet-07fe2924a315f433b
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}]'
+    alb.ingress.kubernetes.io/backend-protocol: HTTPS
+spec:
+  ingressClassName: alb
+  rules:
+  - host: argocd.hkhinfotek.xyz
+    http:
       paths:
       - path: /
         pathType: Prefix
@@ -22,3 +34,5 @@ spec:
             name: argocd-server
             port:
               number: 443
+
+
